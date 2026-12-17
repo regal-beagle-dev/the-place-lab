@@ -1,0 +1,9 @@
+# Nothing installs this chart. Dependabot reads it, and the role takes Argo CD's
+# version from it.
+apiVersion: v2
+name: argocd
+version: 0.0.0
+dependencies:
+  - name: argo-cd
+    version: 10.20.12
+    repository: https://argoproj.github.io/argo-helm

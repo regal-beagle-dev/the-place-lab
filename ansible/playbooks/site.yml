@@ -62,6 +62,7 @@
   become: true
   roles:
     - k3s
+    - argocd
 
 - name: Apply the control plane
   hosts: control_plane

@@ -14,6 +14,11 @@ updates:
       # Immich's release notes name the database image to run; follow them, not Dependabot.
       - dependency-name: ghcr.io/immich-app/postgres
 
+  - package-ecosystem: helm
+    directory: /ansible/roles/argocd/files
+    schedule:
+      interval: weekly
+
   - package-ecosystem: uv
     directory: /
     schedule:
