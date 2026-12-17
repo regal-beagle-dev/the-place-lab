@@ -7,3 +7,12 @@
     dest: /var/lib/rancher/k3s/server/manifests/arcade-secrets.yaml
     mode: "0600"
   diff: false
+
+# The database's nightly dump lands here as Postgres's own user, 70; byss collects it.
+- name: Make the folder for the arcade's database dumps
+  ansible.builtin.file:
+    path: /var/backups/arcade
+    state: directory
+    owner: "70"
+    group: "70"
+    mode: "0750"
