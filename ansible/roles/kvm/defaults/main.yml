@@ -15,3 +15,8 @@ kvm_images:
     url: https://cloud-images.ubuntu.com/noble/20261017/noble-server-cloudimg-amd64.img
     sha256: 04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94
     variant: ubuntu24.04
+  Ubuntu 26.04 LTS:
+    url: https://cloud-images.ubuntu.com/resolute/20261212/resolute-server-cloudimg-amd64.img
+    sha256: 3deac6366b7ab3a2f0c60e96292362ec707ea245c8a5d3cbdff02f5afaa6f1c0
+    # 26.04's own osinfo-db stops at 25.10, and virt-install refuses a name it lacks.
+    variant: ubuntu24.04
