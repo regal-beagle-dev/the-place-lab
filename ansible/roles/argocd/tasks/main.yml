@@ -5,3 +5,9 @@
     src: argocd.yaml.j2
     dest: /var/lib/rancher/k3s/server/manifests/argocd.yaml
     mode: "0600"
+
+- name: Point Argo CD at the arcade
+  ansible.builtin.copy:
+    src: arcade.yaml
+    dest: /var/lib/rancher/k3s/server/manifests/arcade.yaml
+    mode: "0600"
