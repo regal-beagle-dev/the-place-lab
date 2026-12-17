@@ -2043,7 +2043,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum by (instance) (rate(node_network_receive_bytes_total{job=\"node\",role!=\"bay\",device!~\"lo|veth.*|br.*|docker.*|virbr.*|tailscale.*|macvtap.*\"}[5m]))",
+          "expr": "sum by (instance) (rate(node_network_receive_bytes_total{job=\"node\",role!=\"bay\",device!~\"lo|veth.*|br.*|docker.*|cni.*|flannel.*|virbr.*|tailscale.*|macvtap.*\"}[5m]))",
           "legendFormat": "{{instance}} in"
         },
         {
@@ -2052,7 +2052,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "- sum by (instance) (rate(node_network_transmit_bytes_total{job=\"node\",role!=\"bay\",device!~\"lo|veth.*|br.*|docker.*|virbr.*|tailscale.*|macvtap.*\"}[5m]))",
+          "expr": "- sum by (instance) (rate(node_network_transmit_bytes_total{job=\"node\",role!=\"bay\",device!~\"lo|veth.*|br.*|docker.*|cni.*|flannel.*|virbr.*|tailscale.*|macvtap.*\"}[5m]))",
           "legendFormat": "{{instance}} out"
         }
       ],
