@@ -22,3 +22,7 @@ Host novacn
     HostName 192.168.18.216
     User curtis
 
+Host arcadehn
+    HostName 192.168.18.217
+    User curtis
+

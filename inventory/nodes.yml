@@ -117,6 +117,19 @@ nodes:
     disk: 100G
     status: os-installed
 
+  - name: arcadehn
+    kind: virtual
+    role: cluster
+    hypervisor: ossus
+    os: Ubuntu 26.04 LTS
+    address: 192.168.18.217
+    mac: 52:54:00:ea:90:d2
+    interface: enp1s0
+    memory: 8G
+    vcpus: 4
+    disk: 60G
+    status: os-installed
+
   - name: yavin
     kind: foreign
     role: workstation

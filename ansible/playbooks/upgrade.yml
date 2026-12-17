@@ -12,6 +12,13 @@
   roles:
     - upgrade
 
+- name: Upgrade the clusters
+  hosts: cluster
+  become: true
+  serial: 1
+  roles:
+    - upgrade
+
 - name: Upgrade the storage node
   hosts: storage
   become: true
