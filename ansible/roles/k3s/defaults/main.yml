@@ -1,0 +1,4 @@
+---
+# The checksum is in sha256sum-amd64.txt beside the release; bump the two together.
+k3s_version: v1.37.3+k3s1
+k3s_sha256: 08ff1663d3e1aa392785c3d8928a33b296ccb6753037e00b490ce35a9810ec3c

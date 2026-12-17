@@ -57,6 +57,12 @@
     - immich
     - backup
 
+- name: Apply the cluster
+  hosts: cluster
+  become: true
+  roles:
+    - k3s
+
 - name: Apply the control plane
   hosts: control_plane
   become: true
