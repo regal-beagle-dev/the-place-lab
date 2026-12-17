@@ -1,0 +1,9 @@
+---
+# k3s applies it, and keeps the secret matching the vault on every apply.
+# diff is off so a dry run never prints the values.
+- name: Give conduit its secrets
+  ansible.builtin.template:
+    src: secrets.yaml.j2
+    dest: /var/lib/rancher/k3s/server/manifests/arcade-secrets.yaml
+    mode: "0600"
+  diff: false

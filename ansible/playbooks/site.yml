@@ -63,6 +63,7 @@
   roles:
     - k3s
     - argocd
+    - arcade
 
 - name: Apply the control plane
   hosts: control_plane
