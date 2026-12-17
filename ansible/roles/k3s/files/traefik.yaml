@@ -1,0 +1,17 @@
+# Adds to the Traefik that k3s installs: routes come from Gateway API, and any
+# namespace may attach one. kejim terminates TLS, so plain HTTP is all it serves.
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: traefik
+  namespace: kube-system
+spec:
+  valuesContent: |-
+    providers:
+      kubernetesGateway:
+        enabled: true
+    gateway:
+      listeners:
+        web:
+          namespacePolicy:
+            from: All
