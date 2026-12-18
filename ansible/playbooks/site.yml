@@ -56,6 +56,7 @@
     - docker
     - immich
     - backup
+    - arcade_pull
 
 - name: Apply the cluster
   hosts: cluster

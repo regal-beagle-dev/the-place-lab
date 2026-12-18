@@ -16,3 +16,41 @@
     owner: "70"
     group: "70"
     mode: "0750"
+
+- name: Install rsync, which byss pulls the dumps with
+  ansible.builtin.apt:
+    name: rsync
+    state: present
+
+- name: Name the group that owns the dumps
+  ansible.builtin.group:
+    name: arcade-dumps
+    gid: 70
+    system: true
+
+- name: Add an account for byss that can read the dumps
+  ansible.builtin.user:
+    name: dump-reader
+    group: arcade-dumps
+    shell: /bin/sh
+    home: /var/lib/dump-reader
+    system: true
+
+- name: Create its ssh directory
+  ansible.builtin.file:
+    path: /var/lib/dump-reader/.ssh
+    state: directory
+    owner: dump-reader
+    group: arcade-dumps
+    mode: "0700"
+
+# Whatever byss asks for, it gets a read-only copy of the dump folder and nothing else.
+- name: Let byss read the dump folder, and nothing else
+  ansible.builtin.copy:
+    content: 'restrict,command="/usr/bin/rrsync -ro /var/backups/arcade" {{ lookup("ansible.builtin.file", "byss-pull.pub") }}
+
+      '
+    dest: /var/lib/dump-reader/.ssh/authorized_keys
+    owner: dump-reader
+    group: arcade-dumps
+    mode: "0600"

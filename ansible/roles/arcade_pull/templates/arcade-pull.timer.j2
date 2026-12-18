@@ -1,0 +1,9 @@
+[Unit]
+Description=Pull the arcade's database dumps nightly
+
+[Timer]
+OnCalendar={{ arcade_pull_on_calendar }}
+Persistent=true
+
+[Install]
+WantedBy=timers.target

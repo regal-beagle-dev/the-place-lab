@@ -1,0 +1,5 @@
+---
+arcade_pull_host: "{{ hostvars['arcadehn'].ansible_host }}"
+arcade_pull_dest: /tank/arcade
+# The dumps are written at 3am Chicago and the off-site backup starts at 5am.
+arcade_pull_on_calendar: "*-*-* 04:30:00 America/Chicago"

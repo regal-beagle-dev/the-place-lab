@@ -20,6 +20,11 @@ backup_keep:
 
 
 backup_upload_limit: 2000
+
+# Sent as their own snapshots, so adding one never changes the photos' snapshot
+# and makes restic re-read the whole library.
+backup_also:
+  - /tank/arcade
 # Immich dumps its own database into the library on its own schedule, with the
 # app and Postgres versions in the filename. The backup refuses to run if one
 # has not appeared within this window.
