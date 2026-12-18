@@ -1,0 +1,9 @@
+---
+# A running timer keeps its old schedule through a daemon-reload. A dry run only
+# pretends to write a new timer, so there is nothing yet to restart.
+- name: Restart the arcade pull timer
+  ansible.builtin.systemd_service:
+    name: arcade-pull.timer
+    state: restarted
+    daemon_reload: true
+  when: not (ansible_check_mode and arcade_pull_timer is changed)

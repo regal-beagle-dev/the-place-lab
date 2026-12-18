@@ -46,7 +46,8 @@ run = "uv run ansible-playbook playbooks/site.yml"
 [tasks.destroy]
 description = "Tear down a virtual machine and its disk: mise run destroy -- novahn"
 dir = "{{config_root}}/ansible"
-run = "uv run ansible-playbook playbooks/destroy.yml -e vm={{arg(name='vm')}}"
+usage = 'arg "<vm>" help="The machine to destroy"'
+run = "uv run ansible-playbook playbooks/destroy.yml -e vm=${usage_vm?}"
 
 [tasks.upgrade]
 description = "Upgrade and reboot the fleet one node at a time; -- --limit narrows it"

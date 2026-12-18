@@ -19,6 +19,11 @@ proxy_services:
     url: "http://{{ hostvars['kejim'].ansible_host }}:3000"
   - name: nova
     url: "http://{{ hostvars['novahn'].ansible_host }}:8080"
+  # The cluster's own Traefik takes it from here, by hostname.
+  - name: argo
+    url: "http://{{ hostvars['arcadehn'].ansible_host }}"
+  - name: arcade
+    url: "http://{{ hostvars['arcadehn'].ansible_host }}"
 
 # Path rules under a service, keyed by its name: prefix, url, optional request
 # headers. Kept out of the repository in host_vars/<host>/local.yml.

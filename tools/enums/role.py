@@ -7,6 +7,7 @@ class Role(StrEnum):
     HYPERVISOR = "hypervisor"
     WORKER = "worker"
     BAY = "bay"
+    CLUSTER = "cluster"
     SWITCH = "switch"
     WORKSTATION = "workstation"
     CONSOLE = "console"

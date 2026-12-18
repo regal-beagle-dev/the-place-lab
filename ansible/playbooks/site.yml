@@ -42,7 +42,10 @@
     - base
     - net
     - shell
-    - tailscale
+    # Project machines stay on the LAN. A cluster may face the internet one day,
+    # so it gets no path into the tailnet.
+    - role: tailscale
+      when: place_role not in ['bay', 'cluster']
     - node_exporter
 
 - name: Apply the storage node
@@ -53,6 +56,15 @@
     - docker
     - immich
     - backup
+    - arcade_pull
+
+- name: Apply the cluster
+  hosts: cluster
+  become: true
+  roles:
+    - k3s
+    - argocd
+    - arcade
 
 - name: Apply the control plane
   hosts: control_plane

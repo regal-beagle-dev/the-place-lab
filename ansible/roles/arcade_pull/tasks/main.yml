@@ -1,0 +1,59 @@
+---
+- name: Install rsync
+  ansible.builtin.apt:
+    name: rsync
+    state: present
+
+- name: Create the pull configuration directory
+  ansible.builtin.file:
+    path: /etc/arcade-pull
+    state: directory
+    mode: "0700"
+
+- name: Install the key arcadehn accepts for reading its dumps
+  ansible.builtin.copy:
+    content: "{{ backup_arcade_pull_key | trim }}\n"
+    dest: /etc/arcade-pull/id_ed25519
+    mode: "0600"
+  no_log: true
+
+# Read fresh on every apply, so a rebuilt arcadehn is trusted again without a hand edit.
+- name: Read arcadehn's host key
+  ansible.builtin.command: "ssh-keyscan -t ed25519 {{ arcade_pull_host }}"
+  register: arcade_pull_host_key
+  changed_when: false
+  check_mode: false
+
+- name: Trust arcadehn's host key
+  ansible.builtin.known_hosts:
+    path: /etc/arcade-pull/known_hosts
+    name: "{{ arcade_pull_host }}"
+    key: "{{ arcade_pull_host_key.stdout }}"
+
+- name: Install the pull script
+  ansible.builtin.copy:
+    src: place-arcade-pull
+    dest: /usr/local/bin/place-arcade-pull
+    mode: "0755"
+
+- name: Install the pull unit
+  ansible.builtin.template:
+    src: arcade-pull.service.j2
+    dest: /etc/systemd/system/arcade-pull.service
+    mode: "0644"
+
+- name: Schedule the pull
+  ansible.builtin.template:
+    src: arcade-pull.timer.j2
+    dest: /etc/systemd/system/arcade-pull.timer
+    mode: "0644"
+  register: arcade_pull_timer
+  notify: Restart the arcade pull timer
+
+- name: Enable the pull timer
+  ansible.builtin.systemd_service:
+    name: arcade-pull.timer
+    enabled: true
+    state: started
+    daemon_reload: true
+  when: not (ansible_check_mode and arcade_pull_timer is changed)

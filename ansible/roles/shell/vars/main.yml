@@ -5,3 +5,4 @@ shell_role_color:
   hypervisor: cyan
   worker: yellow
   bay: magenta
+  cluster: blue

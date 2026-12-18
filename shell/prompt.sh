@@ -6,6 +6,7 @@ case "${PLACE_COLOR:-white}" in
     red)    __place_c='\[\e[31m\]' ;;
     cyan)   __place_c='\[\e[36m\]' ;;
     yellow) __place_c='\[\e[33m\]' ;;
+    blue)   __place_c='\[\e[34m\]' ;;
     *)      __place_c='\[\e[37m\]' ;;
 esac
 

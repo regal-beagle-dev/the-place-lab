@@ -1,0 +1,5 @@
+# Secrets arrive from ansible-vault; this keeps them encrypted on disk here too.
+secrets-encryption: true
+# Lets the admin user run kubectl without sudo.
+write-kubeconfig-mode: "0640"
+write-kubeconfig-group: {{ ansible_user }}

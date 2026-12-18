@@ -15,3 +15,5 @@ monitoring_http_probes:
     url: "https://photos.{{ place_domain }}/api/server/ping"
   - name: grafana
     url: "https://grafana.{{ place_domain }}/api/health"
+  - name: argo
+    url: "https://argo.{{ place_domain }}/healthz"

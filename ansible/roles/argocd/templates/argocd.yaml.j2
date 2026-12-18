@@ -1,0 +1,32 @@
+{% set chart = (lookup('file', role_path ~ '/files/Chart.yaml') | from_yaml).dependencies[0] %}
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: argocd
+  namespace: kube-system
+spec:
+  repo: {{ chart.repository }}
+  chart: {{ chart.name }}
+  version: {{ chart.version }}
+  targetNamespace: argocd
+  createNamespace: true
+  valuesContent: |-
+    global:
+      domain: argo.{{ place_domain }}
+    configs:
+      params:
+        # kejim terminates TLS in front of it.
+        server.insecure: true
+    server:
+      httproute:
+        enabled: true
+        parentRefs:
+          - name: traefik-gateway
+            namespace: kube-system
+        hostnames:
+          - argo.{{ place_domain }}
+    # Single sign-on and notifications, neither in use.
+    dex:
+      enabled: false
+    notifications:
+      enabled: false

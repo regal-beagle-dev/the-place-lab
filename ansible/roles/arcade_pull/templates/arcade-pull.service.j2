@@ -1,0 +1,10 @@
+[Unit]
+Description=Pull the arcade's database dumps from {{ arcade_pull_host }}
+Wants=network-online.target
+After=network-online.target zfs-mount.service
+# Without this, a pool that failed to mount would take the dumps on the root disk.
+ConditionPathIsMountPoint={{ arcade_pull_dest }}
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/place-arcade-pull {{ arcade_pull_dest }} {{ arcade_pull_host }}

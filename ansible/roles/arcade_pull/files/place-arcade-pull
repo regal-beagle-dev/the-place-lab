@@ -1,0 +1,23 @@
+#!/bin/sh
+# Copies the arcade's nightly database dumps from arcadehn, then publishes when
+# the newest one was written. A failed pull publishes nothing, so the dashboard
+# shows the dumps going stale rather than a false success.
+set -eu
+
+dest="${1:?destination}"
+host="${2:?host}"
+
+rsync --recursive --times --delete --include='conduit-*.dump' --exclude='*' \
+    -e "ssh -i /etc/arcade-pull/id_ed25519 -o UserKnownHostsFile=/etc/arcade-pull/known_hosts -o StrictHostKeyChecking=yes -o BatchMode=yes" \
+    "dump-reader@$host:./" "$dest/"
+
+newest=$(ls -t "$dest"/conduit-*.dump 2>/dev/null | head -n 1)
+if [ -z "$newest" ]; then
+    echo "no dumps in $dest after pulling from $host" >&2
+    exit 1
+fi
+
+out=/var/lib/prometheus/node-exporter/arcade-dump.prom
+echo "place_arcade_dump_newest_timestamp_seconds $(stat -c %Y "$newest")" > "$out.tmp"
+mv "$out.tmp" "$out"
+echo "newest dump: $(basename "$newest")"
