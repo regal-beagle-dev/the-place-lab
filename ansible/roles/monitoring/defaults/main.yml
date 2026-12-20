@@ -17,3 +17,5 @@ monitoring_http_probes:
     url: "https://grafana.{{ place_domain }}/api/health"
   - name: argo
     url: "https://argo.{{ place_domain }}/healthz"
+  - name: arcade
+    url: "https://arcade.{{ place_domain }}/healthz"
